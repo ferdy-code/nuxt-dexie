@@ -1,0 +1,170 @@
+### Patient API Testing
+### Use this file with REST Client extension in VS Code
+### or any HTTP client that supports .http files
+
+@baseUrl = http://localhost:4000
+@contentType = application/json
+
+### 1. Get API Info (Root endpoint)
+GET {{baseUrl}}
+
+###
+
+### 2. Get All Patients
+GET {{baseUrl}}/api/patients
+
+###
+
+### 3. Get Patient by ID
+GET {{baseUrl}}/api/patients/1
+
+###
+
+### 4. Get Patient by ID (Not Found - Example)
+GET {{baseUrl}}/api/patients/999
+
+###
+
+### 5. Create New Patient
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Budi Santoso",
+  "tanggalLahir": "1992-07-20",
+  "jenisKelamin": "Laki-laki",
+  "alamat": "Jl. Gatot Subroto No. 88, Surabaya",
+  "noTelepon": "081234567891",
+  "email": "budi.santoso@email.com",
+  "golonganDarah": "AB",
+  "riwayatPenyakit": "Asma"
+}
+
+###
+
+### 6. Create New Patient (Minimal - Required Fields Only)
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Dewi Lestari",
+  "tanggalLahir": "1988-11-30",
+  "jenisKelamin": "Perempuan",
+  "alamat": "Jl. Ahmad Yani No. 45, Yogyakarta",
+  "noTelepon": "081298765433"
+}
+
+###
+
+### 7. Create New Patient (Invalid - Missing Required Fields)
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Test Patient",
+  "jenisKelamin": "Laki-laki"
+}
+
+###
+
+### 8. Update Patient (Full Update)
+PUT {{baseUrl}}/api/patients/1
+Content-Type: {{contentType}}
+
+{
+  "nama": "Ahmad Wijaya (Updated)",
+  "alamat": "Jl. Merdeka No. 123, Jakarta Pusat (Updated)",
+  "noTelepon": "081234567899",
+  "email": "ahmad.wijaya.updated@email.com",
+  "riwayatPenyakit": "Diabetes Type 2"
+}
+
+###
+
+### 9. Update Patient (Partial Update)
+PUT {{baseUrl}}/api/patients/2
+Content-Type: {{contentType}}
+
+{
+  "noTelepon": "081298765499",
+  "email": "siti.nurhaliza.new@email.com"
+}
+
+###
+
+### 10. Update Patient (Not Found)
+PUT {{baseUrl}}/api/patients/999
+Content-Type: {{contentType}}
+
+{
+  "nama": "Non Existent Patient"
+}
+
+###
+
+### 11. Delete Patient
+DELETE {{baseUrl}}/api/patients/1
+
+###
+
+### 12. Delete Patient (Not Found)
+DELETE {{baseUrl}}/api/patients/999
+
+###
+
+### 13. Get All Patients After Operations
+GET {{baseUrl}}/api/patients
+
+###
+
+### ============================================
+### BATCH TESTING - Create Multiple Patients
+### ============================================
+
+### Create Patient 1
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Rina Wijayanti",
+  "tanggalLahir": "1995-04-12",
+  "jenisKelamin": "Perempuan",
+  "alamat": "Jl. Pahlawan No. 22, Semarang",
+  "noTelepon": "081345678901",
+  "email": "rina.w@email.com",
+  "golonganDarah": "O"
+}
+
+###
+
+### Create Patient 2
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Andi Kurniawan",
+  "tanggalLahir": "1987-09-05",
+  "jenisKelamin": "Laki-laki",
+  "alamat": "Jl. Veteran No. 77, Medan",
+  "noTelepon": "081456789012",
+  "email": "andi.k@email.com",
+  "golonganDarah": "B",
+  "riwayatPenyakit": "Kolesterol Tinggi"
+}
+
+###
+
+### Create Patient 3
+POST {{baseUrl}}/api/patients
+Content-Type: {{contentType}}
+
+{
+  "nama": "Maya Putri",
+  "tanggalLahir": "2000-02-14",
+  "jenisKelamin": "Perempuan",
+  "alamat": "Jl. Diponegoro No. 33, Malang",
+  "noTelepon": "081567890123",
+  "golonganDarah": "A"
+}
+
+###

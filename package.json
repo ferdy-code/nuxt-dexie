@@ -1,0 +1,26 @@
+{
+  "name": "patient-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack patient management system with offline-first support",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"cd be && bun run dev\" \"cd fe && bun run dev\"",
+    "dev:be": "cd be && bun run dev",
+    "dev:fe": "cd fe && bun run dev",
+    "build": "cd be && bun run start && cd ../fe && bun run build",
+    "test:be": "cd be && bun run test"
+  },
+  "keywords": [
+    "patient",
+    "management",
+    "offline-first",
+    "nuxt",
+    "bun",
+    "hono"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

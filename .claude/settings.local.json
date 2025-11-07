@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(timeout 5 bun run:*)",
+      "Bash(exit 0)",
+      "Bash(npx nuxi@latest init . --packageManager bun)",
+      "Bash(bun install:*)",
+      "WebSearch",
+      "WebFetch(domain:ui.nuxt.com)",
+      "Bash(tree:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

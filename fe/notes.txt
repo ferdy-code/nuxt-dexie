@@ -1,0 +1,5 @@
+1. implement pagination (indexdb)
+2. implement query (indexdb)
+3. add feature drugs
+4. research pwa offline mode
+5. implement pwa
